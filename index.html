@@ -56,13 +56,13 @@
   #copyStatus{margin:8px 0 0;color:var(--olive);font-size:13px;min-height:1.3em}
   @media(max-width:420px){#inquiryDialog{padding:20px}.inquiry-confirmation .dialog-actions{gap:8px}.inquiry-confirmation .dialog-actions>*{min-width:0;padding:10px 12px;font-size:13px}}
 </style>
-<link rel="stylesheet" href="v15.css?v=1.7.0">
+<link rel="stylesheet" href="v15.css?v=1.8.0">
 </head>
 <body>
 <div class="topline">Meow Space 模組化貓家具｜為你和貓咪的日常多留一點空間</div>
 <header><nav class="wrap nav" aria-label="主要導覽">
  <a class="brand" href="#home" aria-label="Meow Space 首頁"><img class="brandmark" src="logo.png" width="52" height="52" alt="" aria-hidden="true"><span class="wordmark">Meow Space<small>CAT FURNITURE</small></span></a>
- <div class="links" id="links"><a href="#products">商品選購</a><a href="#configure">客製配置</a><a href="#accessories">配件商城</a><a href="#sustainability">永續生活</a><a href="#faq">常見問題</a><a href="#contact">選購諮詢</a></div>
+ <div class="links" id="links"><a href="#products">商品選購</a><a href="#configure" data-config-open aria-haspopup="dialog" aria-controls="configDialog">客製配置</a><a href="#accessories">配件商城</a><a href="#sustainability">永續生活</a><a href="#faq">常見問題</a><a href="#contact">選購諮詢</a></div>
  <button class="menu-toggle" id="menuToggle" aria-label="開啟導覽" aria-expanded="false" aria-controls="links">☰</button>
  <button class="bag" id="cartButton" type="button">購物車 <span id="cartCount">0</span></button>
 </nav></header>
@@ -75,19 +75,11 @@
  <section class="block" id="products"><div class="wrap">
   <div class="heading"><div><span class="eyebrow">Shop our collection</span><h2>找到適合你家的喵天地</h2></div><p>從入門配置到多貓家庭的擴充方案，為每一種居住空間保留彈性。</p></div>
   <div class="product-grid">
-   <article class="product"><div class="product-art basic"><img src="basic.jpg" alt="基本套組概念示意：底座、抓柱、休息平台" loading="lazy" decoding="async"><span class="tag">小宅首選</span></div><div class="product-info"><h3>基本套組</h3><p>底座、抓柱、休息平台及連接配件，適合首次購買與小坪數單貓家庭。</p><div class="price"><small>NT$</small> 1,199</div><button class="btn" data-config="basic">查看商品・客製選購</button></div></article>
-   <article class="product"><div class="product-art luxe"><img src="deluxe.jpg" alt="豪華套組概念示意：多層平台、抓柱、休息艙" loading="lazy" decoding="async"><span class="tag">彈性擴充</span></div><div class="product-info"><h3>豪華套組</h3><p>從基本款增加踏板、休憩艙或第二個休息平台，打造更豐富的活動路線。</p><div class="price"><small>NT$</small> 2,499 <em>起</em></div><button class="btn" data-config="deluxe">查看商品・客製選購</button></div></article>
+   <article class="product"><div class="product-art basic"><img src="basic.jpg" alt="基本套組概念示意：底座、抓柱、休息平台" loading="lazy" decoding="async"><span class="tag">小宅首選</span></div><div class="product-info"><h3>基本套組</h3><p>底座、抓柱、休息平台及連接配件，適合首次購買與小坪數單貓家庭。</p><div class="price"><small>NT$</small> 1,199</div><button class="btn" data-config="basic" type="button" aria-haspopup="dialog" aria-controls="configDialog">查看商品・客製選購</button></div></article>
+   <article class="product"><div class="product-art luxe"><img src="deluxe.jpg" alt="豪華套組概念示意：多層平台、抓柱、休息艙" loading="lazy" decoding="async"><span class="tag">彈性擴充</span></div><div class="product-info"><h3>豪華套組</h3><p>從基本款增加踏板、休憩艙或第二個休息平台，打造更豐富的活動路線。</p><div class="price"><small>NT$</small> 2,499 <em>起</em></div><button class="btn" data-config="deluxe" type="button" aria-haspopup="dialog" aria-controls="configDialog">查看商品・客製選購</button></div></article>
    <article class="product"><div class="product-art parts"><img src="parts.jpg" alt="可替換的抓柱與木質平台概念示意" loading="lazy" decoding="async"><span class="tag">永續設計</span></div><div class="product-info"><h3>單件零件與配件</h3><p>抓柱、平台或擴充模組可單獨選購，磨損時只換需要更換的部分。</p><div class="price"><small>NT$</small> 199 <em>起</em></div><a class="btn secondary" href="#accessories">逛逛配件商城</a></div></article>
   </div>
  </div></section>
- <section class="block config-block" id="configure"><div class="wrap">
-  <div class="heading"><div><span class="eyebrow">Design your space</span><h2>打造你家的專屬喵天地</h2></div><p>選擇套組和配件，一邊搭配、一邊查看配置與預估金額。</p></div>
-  <div class="config-shell">
-    <div class="config-visual"><div class="config-photo"><img id="configPhoto" src="basic.jpg" alt="套組居家商品概念照"><div><span class="eyebrow">配置預覽</span><strong id="previewName">基本套組</strong></div></div><div class="preview-stage" id="previewStage"><canvas id="configCanvas" width="880" height="640" role="img" aria-label="選擇的貓跳台模組配置概念示意"></canvas><div id="previewChips" class="preview-chips"></div></div><p class="preview-note">互動配置概念示意，非實際商品尺寸或結構工程圖；正式規格與相容性待確認。</p></div>
-    <div class="config-controls"><h3>選擇套組</h3><fieldset class="plan-options"><legend class="sr-only">選擇套組</legend><label><input type="radio" name="plan" value="basic" checked><span><strong>基本套組</strong><small>NT$ 1,199</small></span></label><label><input type="radio" name="plan" value="deluxe"><span><strong>豪華套組</strong><small>NT$ 2,499 起</small></span></label></fieldset>
-    <h3>加購模組及配件</h3><div id="configOptions" class="config-options"></div><a class="mobile-preview-link" href="#previewStage">查看最新配置圖 ↑</a><div class="config-total"><div><small>預估商品總價</small><strong id="configTotal" aria-live="polite">NT$ 1,199</strong></div><button class="text-btn" id="resetConfig" type="button">重設配置</button></div><div class="config-actions"><button class="btn full" type="button" id="addConfig">加入購物車</button><button class="btn secondary full" type="button" data-inquiry="客製化配置">需要協助？選購諮詢</button></div><p class="preview-note">金額為企劃展示售價，未含運費；目前不會正式收款。</p></div>
-  </div>
-</div></section>
 <section class="block accessories-block" id="accessories"><div class="wrap">
   <div class="heading"><div><span class="eyebrow">Accessories shop</span><h2>讓貓家具陪你們更久</h2></div><p>替換磨損的零件、升級喜愛的功能，還能隨四季換上新風格。</p></div>
   <div class="category-grid" role="group" aria-label="配件分類">
@@ -107,7 +99,7 @@
         <h2 id="story-title">家的樣子，<br>跟著生活<span>一起改變。</span></h2>
         <p>從第一次迎接貓咪，到搬進新的家，每個生活階段都有不同的需求。一座好的貓家具，不必因為生活改變而重新開始。</p>
         <p>Meow Space 以可拆裝、可更換、可擴充的模組設計，讓小空間也能留住更多陪伴的時光。</p>
-        <a class="story-link" href="#configure">規劃專屬貓咪空間 <span aria-hidden="true">→</span></a>
+        <a class="story-link" href="#configure" data-config-open aria-haspopup="dialog" aria-controls="configDialog">規劃專屬貓咪空間 <span aria-hidden="true">→</span></a>
       </div>
       <figure class="brand-story-photo">
         <img src="story.jpg" alt="自然採光的居家空間與貓咪使用原木模組化貓跳台的概念示意" width="1200" height="900" loading="lazy">
@@ -131,9 +123,40 @@
  <div class="wrap" id="contact"><div class="cta"><div><h2>讓小宅，也住得下大大的幸福。</h2><p>告訴我們你的空間需求，從適合的模組配置開始。</p></div><button class="btn" data-inquiry="客製化配置">規劃我的喵天地 →</button></div></div>
 </main>
 <footer><div class="wrap"><div class="footer-grid"><a class="brand" href="#home"><img class="brandmark" src="logo.png" width="52" height="52" alt="" aria-hidden="true"><span class="wordmark">Meow Space<small>CAT FURNITURE</small></span></a><p>小空間，也有大大的喵天地。</p><div><a href="#products">商品選購</a><a href="#about">關於品牌</a><a href="#accessories">配件商城</a><a href="#sustainability">永續生活</a><a href="#faq">常見問題</a></div></div><div class="copyright"><span>© 2026 Meow Space</span><span>南華大學寵物行銷課程｜品牌官網概念展示</span></div></div></footer>
+<dialog id="configDialog" aria-labelledby="configDialogTitle">
+  <div class="config-dialog-frame">
+    <div class="config-dialog-head">
+      <div><h2 id="configDialogTitle">客製選購</h2><p>選擇套組與配件，即時預覽配置。</p></div>
+      <button class="close config-close" type="button" data-close aria-label="關閉商品選購" autofocus>×</button>
+    </div>
+    <div class="config-dialog-body" id="configDialogBody">
+      <div class="config-shell">
+        <div class="config-visual">
+          <div class="config-photo"><img id="configPhoto" src="basic.jpg" alt="套組居家商品概念照" width="94" height="72"><div><span class="eyebrow">配置預覽</span><strong id="previewName">基本套組</strong></div></div>
+          <div class="preview-stage" id="previewStage"><canvas id="configCanvas" width="880" height="640" role="img" aria-label="選擇的貓跳台模組配置概念示意"></canvas><div id="previewChips" class="preview-chips"></div></div>
+          <p class="preview-note">互動配置概念示意，非實際尺寸或結構工程圖；正式規格與相容性待確認。</p>
+        </div>
+        <div class="config-controls" id="configControls">
+          <h3>選擇套組</h3>
+          <fieldset class="plan-options"><legend class="sr-only">選擇套組</legend><label><input type="radio" name="plan" value="basic" checked><span><strong>基本套組</strong><small>NT$ 1,199</small></span></label><label><input type="radio" name="plan" value="deluxe"><span><strong>豪華套組</strong><small>NT$ 2,499 起</small></span></label></fieldset>
+          <p class="config-plan-description" id="configDescription">底座、抓柱、休息平台及連接配件，適合小坪數單貓家庭。</p>
+          <div class="config-options-heading"><h3>加購模組及配件</h3><button class="text-btn" id="resetConfig" type="button">重設配件</button></div>
+          <div id="configOptions" class="config-options"></div>
+          <button class="mobile-preview-link" id="jumpConfigPreview" type="button">查看最新配置圖 ↑</button>
+          <button class="btn secondary full config-help" type="button" data-inquiry="客製化配置">需要協助？選購諮詢</button>
+        </div>
+      </div>
+    </div>
+    <div class="config-dialog-footer">
+      <div class="config-total"><div><small>預估商品總價</small><strong id="configTotal" aria-live="polite">NT$ 1,199</strong></div></div>
+      <button class="btn" type="button" id="addConfig">加入購物車</button>
+      <p class="preview-note">企劃展示售價，未含運費；目前不會正式收款。</p>
+    </div>
+  </div>
+</dialog>
 <dialog id="cartDialog"><div class="dialog-head"><h2>我的購物車</h2><button class="close" aria-label="關閉購物車" data-close>×</button></div><p class="notice">這是購物流程展示，不會收款、建立真實訂單或寄送商品。</p><div id="cartContent"></div><div class="dialog-actions"><button class="btn full" id="previewOrder">查看選購摘要</button></div></dialog>
 <dialog id="inquiryDialog"><form id="inquiryForm"><div class="dialog-head"><h2>選購諮詢</h2><button class="close" type="button" aria-label="關閉諮詢" data-close>×</button></div><div id="inquiryFields"><p class="notice">選擇需求後即可產生諮詢摘要。目前尚未連接客服系統。</p><label class="form-label" for="needs">想了解的方案</label><select class="form-field" id="needs"><option>基本套組</option><option>豪華套組</option><option>單件零件與配件</option><option>客製化配置</option><option>未確定配置</option></select><label class="form-label" for="cats">家中貓咪數量</label><select class="form-field" id="cats"><option>1 隻</option><option>2 隻</option><option>3 隻以上</option></select><label class="form-label" for="space">空間需求（選填）</label><input class="form-field" id="space" placeholder="例如：套房、牆角、希望方便搬家" maxlength="120"><div class="dialog-actions"><button class="btn full" type="submit">產生諮詢摘要</button></div></div><section id="inquiryResult" class="inquiry-confirmation" hidden tabindex="-1" aria-labelledby="summaryHeading"><h3 id="summaryHeading">✓ 諮詢摘要已產生</h3><p style="font-size:13px;color:var(--muted);margin:0">以下是你選擇的需求，可直接複製摘要保存。</p><dl class="inquiry-summary"><div><dt>選購方案</dt><dd id="summaryNeeds"></dd></div><div><dt>貓咪數量</dt><dd id="summaryCats"></dd></div><div><dt>空間需求</dt><dd id="summarySpace"></dd></div></dl><p class="notice">本摘要尚未傳送至客服，目前僅供選購展示及自行保存。</p><div class="dialog-actions"><button class="btn secondary" type="button" id="editInquiry">返回修改</button><button class="btn" type="button" id="copyInquiry">複製摘要</button></div><p id="copyStatus" role="status" aria-live="polite"></p></section></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="v15.js?v=1.6.0"></script>
+<script src="v15.js?v=1.8.0"></script>
 </body>
 </html>
