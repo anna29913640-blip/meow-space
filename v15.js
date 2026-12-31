@@ -38,25 +38,28 @@ function showInquiryFields(){$('#inquiryFields').hidden=false;$('#inquiryResult'
 let summaryText='';$('#inquiryForm').onsubmit=e=>{e.preventDefault();const needs=$('#needs').value,cats=$('#cats').value,space=$('#space').value.trim()||'未填寫';$('#summaryNeeds').textContent=needs;$('#summaryCats').textContent=cats;$('#summarySpace').textContent=space;summaryText=['Meow Space 選購諮詢摘要','選購方案：'+needs,'貓咪數量：'+cats,'空間需求：'+space].join('\n');$('#inquiryFields').hidden=true;$('#inquiryResult').hidden=false;$('#copyStatus').textContent='';inquiry.scrollTop=0;$('#inquiryResult').focus({preventScroll:true})};$('#editInquiry').onclick=()=>{showInquiryFields();$('#needs').focus({preventScroll:true})};$('#copyInquiry').onclick=async()=>{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(summaryText);$('#copyStatus').textContent='已複製諮詢摘要。'}catch(e){$('#copyStatus').textContent='瀏覽器無法自動複製，請選取上方文字手動複製。'}};
 $('#menuToggle').onclick=()=>{const open=$('#links').classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))};$$('#links a').forEach(a=>a.addEventListener('click',()=>{$('#links').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false')}));
 
-// Responsive, original dimensional illustration. It shows the chosen modules, not engineered geometry.
-function drawPreview(){const canvas=$('#configCanvas'),c=canvas.getContext('2d'),w=880,h=640;const deluxe=plan==='deluxe',has=id=>selected.has(id);c.clearRect(0,0,w,h);
- const grd=(x1,y1,x2,y2,stops)=>{const g=c.createLinearGradient(x1,y1,x2,y2);stops.forEach(([at,col])=>g.addColorStop(at,col));return g};
- const poly=(p,fill,stroke=null)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke()}};
- const rrect=(x,y,ww,hh,r,fill)=>{c.beginPath();c.roundRect(x,y,ww,hh,r);c.fillStyle=fill;c.fill()};const ellipse=(x,y,rx,ry,fill)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill()};
- c.fillStyle=grd(0,0,880,500,[[0,'#f9f2e6'],[.7,'#e9d8c6'],[1,'#dfcbb5']]);c.fillRect(0,0,w,h);c.fillStyle=grd(0,475,0,640,[[0,'#cdb08d'],[1,'#ead4b6']]);c.fillRect(0,482,w,158);c.fillStyle='#b89e81';c.fillRect(0,476,w,7);c.save();c.globalAlpha=.2;c.strokeStyle='#9a7857';for(let i=-400;i<1200;i+=150){c.beginPath();c.moveTo(i,640);c.lineTo(i+150,483);c.stroke()}c.restore();
- rrect(45,42,157,260,9,'#fef6e7');rrect(55,52,137,240,4,'#dfe8de');c.fillStyle='#fff8ed';c.fillRect(120,52,7,240);c.fillRect(55,169,137,6);poly([[55,170],[191,170],[380,482],[160,482]],'#fff8e626');
- c.save();c.filter='blur(12px)';ellipse(443,560,322,28,'#72533a4b');c.restore();
- const wood=(x,y,ww,depth=32,th=15,highlight=false)=>{const dx=depth*.52,dy=depth*.72; c.save();c.shadowColor='#6e50372b';c.shadowBlur=5;c.shadowOffsetY=3;poly([[x,y],[x+ww,y],[x+ww+dx,y-dy],[x+dx,y-dy]],grd(x,y-dy,x+ww,y,[[0,'#f0d9b5'],[.5,'#e7c79a'],[1,'#d7b181']]),highlight?'#a95146':'#c29a71');c.restore();poly([[x,y],[x+ww,y],[x+ww,y+th],[x,y+th]],grd(x,y,x,y+th,[[0,'#b48357'],[.25,'#e0bf93'],[.45,'#ae835e'],[.7,'#d5ad7e'],[1,'#ad7c50']]));poly([[x+ww,y],[x+ww+dx,y-dy],[x+ww+dx,y-dy+th],[x+ww,y+th]],'#b28a62');c.save();c.globalAlpha=.22;c.strokeStyle='#925e36';for(let i=1;i<5;i++){c.beginPath();c.moveTo(x+12,y-dy*(i/6));c.lineTo(x+ww-10,y-dy*(i/6));c.stroke()}c.restore();if(highlight){c.save();c.strokeStyle='#a95146';c.lineWidth=3;c.strokeRect(x+1,y+1,ww-2,th-2);c.restore()}};
- const post=(x,top,bottom,width=56,highlight=false)=>{if(bottom<=top)return;const g=grd(x-width/2,0,x+width/2,0,[[0,highlight?'#99805d':'#a78152'],[.25,highlight?'#caaa78':'#e0c28b'],[.55,highlight?'#d2b68a':'#e9cd9c'],[1,highlight?'#927248':'#b68d58']]);rrect(x-width/2,top,width,bottom-top,12,g);c.save();c.beginPath();c.roundRect(x-width/2,top,width,bottom-top,12);c.clip();for(let yy=top+4;yy<bottom;yy+=7){c.beginPath();c.moveTo(x-width/2,yy);c.quadraticCurveTo(x,yy+5,x+width/2,yy);c.strokeStyle=highlight?'#765c3a80':'#95693873';c.lineWidth=1.6;c.stroke();c.beginPath();c.moveTo(x-width/2,yy+2);c.quadraticCurveTo(x,yy+7,x+width/2,yy+2);c.strokeStyle='#f7e7b277';c.lineWidth=1;c.stroke()}c.restore();ellipse(x,top+4,width/2,7,'#e6cba0');if(highlight){c.strokeStyle='#a95146';c.lineWidth=2;c.strokeRect(x-width/2,top,width,bottom-top)}};
- const cushion=(x,y,ww,deep=35)=>{c.save();c.shadowColor='#493a2c38';c.shadowBlur=5;c.shadowOffsetY=3;rrect(x,y-deep,ww,deep+4,12,grd(x,y-deep,x,y+4,[[0,'#fff9ec'],[1,'#d8c8b1']]));c.restore();c.strokeStyle='#c6b59e';c.lineWidth=1.4;c.beginPath();c.roundRect(x+5,y-deep+5,ww-10,deep-3,9);c.stroke();};
- const cubby=(x,bottom,ww,hh,highlight=false)=>{let top=bottom-hh;poly([[x+ww,top],[x+ww+26,top-20],[x+ww+26,bottom-20],[x+ww,bottom]],'#bc9369');rrect(x,top,ww,hh,5,grd(x,top,x+ww,bottom,[[0,'#e9ca9d'],[1,'#c59a6e']]));c.beginPath();const a=x+ww*.2,b=x+ww*.8,ay=top+hh*.25;c.moveTo(a,bottom);c.lineTo(a,ay+hh*.33);c.quadraticCurveTo((a+b)/2,ay-hh*.28,b,ay+hh*.33);c.lineTo(b,bottom);c.closePath();c.fillStyle='#70503a';c.fill();cushion(x+ww*.24,bottom-3,ww*.52,18);wood(x-3,top,ww+6,42,12,highlight);if(highlight){c.strokeStyle='#a95146';c.lineWidth=2;c.strokeRect(x,top+13,ww,hh-13)}};
- const hammock=(x1,x2,y)=>{c.beginPath();c.moveTo(x1,y);c.bezierCurveTo(x1+36,y+7,x1+45,y+91,(x1+x2)/2,y+69);c.bezierCurveTo(x2-39,y+94,x2-25,y+6,x2,y);c.lineTo(x2,y+13);c.bezierCurveTo(x2-22,y+29,x2-26,y+100,(x1+x2)/2,y+83);c.bezierCurveTo(x1+30,y+100,x1+18,y+29,x1,y+13);c.closePath();c.fillStyle=grd(x1,y,x2,y+90,[[0,'#e8d7bd'],[.55,'#f8efdc'],[1,'#bbaa8e']]);c.fill();c.strokeStyle='#a95146';c.lineWidth=2;c.stroke();};
- const callout=(x,y,tx,ty,label)=>{c.save();c.strokeStyle='#755c4d';c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(tx,ty+12);c.stroke();ellipse(x,y,3,3,'#a95146');c.font='600 15px "Microsoft JhengHei", sans-serif';const tw=c.measureText(label).width+18;rrect(tx-(tx>x?0:tw),ty,tw,25,6,'#fffaf0ed');c.fillStyle='#704b42';c.fillText(label,tx-(tx>x?0:tw)+9,ty+17);c.restore()};
- wood(125,545,625,72,19);
- // Main rear supports. Draw modules from ground to upper levels.
- if(deluxe){post(255,119,540,62,has('post'));post(630,163,540,63);post(431,288,540,54);if(has('hammock'))hammock(268,431,347);cubby(472,537,180,148);if(has('cubby'))cubby(162,537,155,108,true);wood(203,302,480,50,18);wood(174,128,205,57,18);cushion(188,126,178,34);wood(530,174,198,55,18);cushion(544,172,168,31);post(337,386,540,50);wood(254,391,160,44,15);post(192,452,540,44);wood(131,454,138,40,14);if(has('step')){post(710,403,540,48);wood(659,408,120,38,14,true);}if(has('hammock'))callout(346,408,195,329,'舒適吊床');if(has('cubby'))callout(239,500,117,478,'加裝休息艙');if(has('step'))callout(725,402,789,392,'擴充踏板');if(has('post'))callout(255,215,155,190,'替換抓柱');}
- else{post(592,214,540,66,has('post'));post(286,362,540,58);post(442,422,540,49);if(has('cubby'))cubby(455,537,145,105,true);if(has('hammock'))hammock(302,583,380);wood(501,225,210,61,18);cushion(515,225,182,32);wood(175,363,216,58,18);cushion(188,362,187,29);wood(380,421,155,45,15);if(has('step')){post(177,470,540,38);wood(128,471,124,40,13,true)}if(has('hammock'))callout(438,448,384,320,'舒適吊床');if(has('post'))callout(592,294,692,285,'替換抓柱');if(has('cubby'))callout(530,498,679,496,'加裝休息艙');if(has('step'))callout(177,470,137,420,'擴充踏板');}
- c.font='600 18px "Microsoft JhengHei",sans-serif';c.fillStyle='#6c5747';c.fillText(deluxe?'豪華套組・配置概念':'基本套組・配置概念',25,28);c.font='13px "Microsoft JhengHei",sans-serif';c.fillStyle='#806b58';c.fillText('模組位置僅供示意',25,620);canvas.setAttribute('aria-label',plans[plan].name+'配置概念示意'+(selected.size?'，加購'+modules.filter(m=>has(m.id)).map(m=>m.name).join('、'):'，無加購配件'));
+// Original ray-traced 3D previews: 16 tiles per plan, all using the same geometry,
+// camera angle and studio lighting. No reliance on live image generation or WebGL.
+const previewImages={};
+for(const key of ['basic','deluxe']){
+  const im=new Image();previewImages[key]=im;
+  im.onload=()=>{if(plan===key)drawPreview()};
+  im.onerror=()=>{if(plan===key)drawPreview()};
+  im.src='preview-'+key+'.jpg';
+}
+function drawPreview(){
+  const canvas=$('#configCanvas'),c=canvas.getContext('2d'),w=640,h=464;
+  const active=modules.filter(m=>selected.has(m.id));
+  const mask=modules.reduce((bits,m,i)=>bits|(selected.has(m.id)?1<<i:0),0);
+  const im=previewImages[plan];
+  c.clearRect(0,0,w,h);
+  if(im&&im.complete&&im.naturalWidth===2560&&im.naturalHeight===1856){
+    c.drawImage(im,(mask%4)*w,Math.floor(mask/4)*h,w,h,0,0,w,h);
+  }else{
+    c.fillStyle='#f1ece2';c.fillRect(0,0,w,h);c.fillStyle='#71645c';c.font='600 20px "Microsoft JhengHei",sans-serif';c.textAlign='center';
+    c.fillText(im&&im.complete?'配置圖暫時無法載入':'正在載入 3D 配置圖…',w/2,h/2);c.textAlign='start';
+  }
+  canvas.setAttribute('aria-label',plans[plan].name+'3D 配置概念示意'+(active.length?'，已選 '+active.map(m=>m.name).join('、'):'，無加購配件'));
 }
 
 // One shared configuration dialog: product cards and navigation open it in place.
