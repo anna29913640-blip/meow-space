@@ -54,30 +54,51 @@
   #copyStatus{margin:8px 0 0;color:var(--olive);font-size:13px;min-height:1.3em}
   @media(max-width:420px){#inquiryDialog{padding:20px}.inquiry-confirmation .dialog-actions{gap:8px}.inquiry-confirmation .dialog-actions>*{min-width:0;padding:10px 12px;font-size:13px}}
 </style>
+<link rel="stylesheet" href="v15.css">
 </head>
 <body>
 <div class="topline">Meow Space 模組化貓家具｜為你和貓咪的日常多留一點空間</div>
 <header><nav class="wrap nav" aria-label="主要導覽">
  <a class="brand" href="#home" aria-label="Meow Space 首頁"><span class="mark" aria-hidden="true"><i></i><b></b></span><span class="wordmark">Meow Space<small>CAT FURNITURE</small></span></a>
- <div class="links" id="links"><a href="#products">商品選購</a><a href="#about">品牌理念</a><a href="#faq">常見問題</a><a href="#contact">選購諮詢</a></div>
+ <div class="links" id="links"><a href="#products">商品選購</a><a href="#configure">客製配置</a><a href="#accessories">配件商城</a><a href="#sustainability">永續生活</a><a href="#faq">常見問題</a><a href="#contact">選購諮詢</a></div>
  <button class="menu-toggle" id="menuToggle" aria-label="開啟導覽" aria-expanded="false" aria-controls="links">☰</button>
  <button class="bag" id="cartButton" type="button">購物車 <span id="cartCount">0</span></button>
 </nav></header>
 <main id="home">
  <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy"><div class="eyebrow">Made for every little home</div><h1>小空間，<br>也有大大的<br><span>喵天地。</span></h1><p>為租屋族與小宅生活打造的模組化貓跳台。自由組裝、免鑽牆，讓貓咪的家跟著你的生活一起改變。</p><div class="actions"><a class="btn" href="#products">探索貓跳台 <span aria-hidden="true">→</span></a><a class="btn secondary" href="#about">認識 Meow Space</a></div><p class="micro">從基本套組開始，日後依需求持續擴充。</p></div>
-  <div class="visual photo"><img class="hero-photo" src="hero.png" width="1254" height="1254" alt="橘白貓在自然居家空間中，從低層平台攀爬至較高平台的模組化貓跳台概念示意"><span class="visual-caption">模組化配置概念示意</span></div>
+  <div class="visual photo"><img class="hero-photo" src="hero.jpg" width="1254" height="1254" alt="橘白貓在自然居家空間中，從低層平台攀爬至較高平台的模組化貓跳台概念示意"><span class="visual-caption">模組化配置概念示意</span></div>
  </div></section>
  <div class="trust"><div class="wrap trust-grid"><div><span class="shapeicon">✓</span>租屋友善免鑽牆</div><div><span class="shapeicon">▦</span>自由模組組裝</div><div><span class="shapeicon">↻</span>零件單獨更換</div><div><span class="shapeicon">＋</span>依需求持續擴充</div></div></div>
  <section class="block" id="products"><div class="wrap">
   <div class="heading"><div><span class="eyebrow">Shop our collection</span><h2>找到適合你家的喵天地</h2></div><p>從入門配置到多貓家庭的擴充方案，為每一種居住空間保留彈性。</p></div>
   <div class="product-grid">
-   <article class="product"><div class="product-art basic"><img src="basic.png" alt="基本套組概念示意：底座、抓柱、休息平台" loading="lazy" decoding="async"><span class="tag">小宅首選</span></div><div class="product-info"><h3>基本套組</h3><p>底座、抓柱、休息平台及連接配件，適合首次購買與小坪數單貓家庭。</p><div class="price"><small>NT$</small> 1,199</div><button class="btn" data-add="basic">加入購物車</button></div></article>
-   <article class="product"><div class="product-art luxe"><img src="deluxe.png" alt="豪華套組概念示意：多層平台、抓柱、休息艙" loading="lazy" decoding="async"><span class="tag">彈性擴充</span></div><div class="product-info"><h3>豪華套組</h3><p>從基本款增加踏板、休憩艙或第二個休息平台，打造更豐富的活動路線。</p><div class="price">依配置報價</div><button class="btn secondary" data-inquiry="豪華套組">選購諮詢</button></div></article>
-   <article class="product"><div class="product-art parts"><img src="parts.png" alt="可替換的抓柱與木質平台概念示意" loading="lazy" decoding="async"><span class="tag">永續設計</span></div><div class="product-info"><h3>單件零件與配件</h3><p>抓柱、平台或擴充模組可單獨選購，磨損時只換需要更換的部分。</p><div class="price">依零件報價</div><button class="btn secondary" data-inquiry="單件零件與配件">查詢配件</button></div></article>
+   <article class="product"><div class="product-art basic"><img src="basic.jpg" alt="基本套組概念示意：底座、抓柱、休息平台" loading="lazy" decoding="async"><span class="tag">小宅首選</span></div><div class="product-info"><h3>基本套組</h3><p>底座、抓柱、休息平台及連接配件，適合首次購買與小坪數單貓家庭。</p><div class="price"><small>NT$</small> 1,199</div><button class="btn" data-config="basic">查看商品・客製選購</button></div></article>
+   <article class="product"><div class="product-art luxe"><img src="deluxe.jpg" alt="豪華套組概念示意：多層平台、抓柱、休息艙" loading="lazy" decoding="async"><span class="tag">彈性擴充</span></div><div class="product-info"><h3>豪華套組</h3><p>從基本款增加踏板、休憩艙或第二個休息平台，打造更豐富的活動路線。</p><div class="price"><small>NT$</small> 2,499 <em>起</em></div><button class="btn" data-config="deluxe">查看商品・客製選購</button></div></article>
+   <article class="product"><div class="product-art parts"><img src="parts.jpg" alt="可替換的抓柱與木質平台概念示意" loading="lazy" decoding="async"><span class="tag">永續設計</span></div><div class="product-info"><h3>單件零件與配件</h3><p>抓柱、平台或擴充模組可單獨選購，磨損時只換需要更換的部分。</p><div class="price"><small>NT$</small> 199 <em>起</em></div><a class="btn secondary" href="#accessories">逛逛配件商城</a></div></article>
   </div>
  </div></section>
- <section class="block story" id="about"><div class="wrap story-grid">
+ <section class="block config-block" id="configure"><div class="wrap">
+  <div class="heading"><div><span class="eyebrow">Design your space</span><h2>打造你家的專屬喵天地</h2></div><p>選擇套組和配件，一邊搭配、一邊查看配置與預估金額。</p></div>
+  <div class="config-shell">
+    <div class="config-visual"><div class="config-photo"><img id="configPhoto" src="basic.jpg" alt="套組居家商品概念照"><div><span class="eyebrow">配置預覽</span><strong id="previewName">基本套組</strong></div></div><div class="preview-stage"><canvas id="configCanvas" width="880" height="640" role="img" aria-label="選擇的貓跳台模組配置概念示意"></canvas><div id="previewChips" class="preview-chips"></div></div><p class="preview-note">互動配置概念示意，非實際商品尺寸或結構工程圖；正式規格與相容性待確認。</p></div>
+    <div class="config-controls"><h3>選擇套組</h3><fieldset class="plan-options"><legend class="sr-only">選擇套組</legend><label><input type="radio" name="plan" value="basic" checked><span><strong>基本套組</strong><small>NT$ 1,199</small></span></label><label><input type="radio" name="plan" value="deluxe"><span><strong>豪華套組</strong><small>NT$ 2,499 起</small></span></label></fieldset>
+    <h3>加購模組及配件</h3><div id="configOptions" class="config-options"></div><div class="config-total"><div><small>預估商品總價</small><strong id="configTotal" aria-live="polite">NT$ 1,199</strong></div><button class="text-btn" id="resetConfig" type="button">重設配置</button></div><div class="config-actions"><button class="btn full" type="button" id="addConfig">加入購物車</button><button class="btn secondary full" type="button" data-inquiry="客製化配置">需要協助？選購諮詢</button></div><p class="preview-note">金額為企劃展示售價，未含運費；目前不會正式收款。</p></div>
+  </div>
+</div></section>
+<section class="block accessories-block" id="accessories"><div class="wrap">
+  <div class="heading"><div><span class="eyebrow">Accessories shop</span><h2>讓貓家具陪你們更久</h2></div><p>替換磨損的零件、升級喜愛的功能，還能隨四季換上新風格。</p></div>
+  <div class="category-grid" role="group" aria-label="配件分類">
+    <button class="category-card active" data-category="replacement" aria-pressed="true"><img src="parts.jpg" alt="基本替換配件概念照" loading="lazy"><span><strong>基本替換配件</strong><small>NT$ 199 起</small></span></button>
+    <button class="category-card" data-category="upgrade" aria-pressed="false"><img src="upgrade.jpg" alt="豪華升級配件概念照" loading="lazy"><span><strong>豪華升級配件</strong><small>NT$ 399 起</small></span></button>
+    <button class="category-card" data-category="seasonal" aria-pressed="false"><img src="seasonal.jpg" alt="四季限定軟墊概念照" loading="lazy"><span><strong>季節限定商品</strong><small>四季企劃</small></span></button>
+  </div>
+  <div class="accessory-head"><h3 id="categoryTitle">基本替換配件</h3><span id="categoryDesc">磨損哪裡，只換哪裡。</span></div><div class="accessory-grid" id="accessoryGrid"></div><p class="preview-note">各配件圖片為概念照局部示意。展示售價、正式材質、規格、供貨及相容性仍待確認。</p>
+  <div class="season-banner"><div><span class="eyebrow">Seasonal collection</span><h3>給貓咪換上四季新風格</h3><p>春日花朵、夏日輕薄、秋季南瓜、冬日暖墊。以可更換的軟裝模組創造不同居家氛圍。</p></div><button class="btn secondary" data-show-seasonal type="button">探索季節限定 →</button></div>
+</div></section>
+<section class="block sustainability" id="sustainability"><div class="wrap sustainability-grid"><div class="sustain-photo"><img src="parts.jpg" alt="可拆卸替換的麻繩抓柱、原木踏板與軟墊概念示意" loading="lazy"><span>可拆裝與替換的模組化設計</span></div><div class="sustain-copy"><span class="eyebrow">A little more mindful</span><h2>給貓咪多一點空間，<br>給地球少一點負擔。</h2><p>讓一座貓跳台陪伴更長久。以可替換、可擴充的設計理念，降低因單件損壞而整組汰換的需求。</p><div class="sustain-items"><div><strong>01　只換需要更換的零件</strong><span>磨損抓柱、踏板或軟墊可規劃單獨更換。</span></div><div><strong>02　維修與升級</strong><span>以可拆裝、可擴充的模組規劃延續使用。</span></div><div><strong>03　永續材料與包裝規劃</strong><span>優先評估來源明確木材、天然纖維及減塑包裝。</span></div><div><strong>04　回收與綠色活動規劃</strong><span>未來評估舊零件回收折抵、維修教學與地球日活動。</span></div></div><p class="preview-note">環保項目為品牌設計方向和未來計畫，尚未取得環保認證或實施回收服務。</p></div></div></section>
+
+<section class="block story" id="about"><div class="wrap story-grid">
   <div><span class="eyebrow">Our story</span><h2>壞了就換一件，<br><span>想變就加一件。</span></h2><p>我們相信，一座貓跳台不應該因為搬家、空間改變，或一個零件損壞就被整組淘汰。</p><p>Meow Space 透過模組化設計，讓每一個家庭都能按照自己的空間、生活習慣與貓咪需求，打造屬於自己的貓家具。</p></div>
   <div class="story-list"><div class="story-card"><div class="symbol">⌂</div><div><h3>為租屋族多想一步</h3><p>免鑽牆、可拆裝搬運，減少施工與搬家的困擾。</p></div></div><div class="story-card"><div class="symbol">↻</div><div><h3>修好，而不是丟掉</h3><p>局部磨損就更換對應配件，延長家具的使用年限。</p></div></div><div class="story-card"><div class="symbol">＋</div><div><h3>跟著你們一起成長</h3><p>依照貓咪的需求增加平台與活動空間，不必重新買整組。</p></div></div></div>
  </div></section>
@@ -90,27 +111,10 @@
  </div></div></section>
  <div class="wrap" id="contact"><div class="cta"><div><h2>讓小宅，也住得下大大的幸福。</h2><p>告訴我們你的空間需求，從適合的模組配置開始。</p></div><button class="btn" data-inquiry="客製化配置">規劃我的喵天地 →</button></div></div>
 </main>
-<footer><div class="wrap"><div class="footer-grid"><a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><b></b></span><span class="wordmark">Meow Space</span></a><p>小空間，也有大大的喵天地。</p><div><a href="#products">商品選購</a><a href="#about">關於品牌</a><a href="#faq">常見問題</a></div></div><div class="copyright"><span>© 2026 Meow Space</span><span>南華大學寵物行銷課程｜品牌官網概念展示</span></div></div></footer>
+<footer><div class="wrap"><div class="footer-grid"><a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><b></b></span><span class="wordmark">Meow Space</span></a><p>小空間，也有大大的喵天地。</p><div><a href="#products">商品選購</a><a href="#about">關於品牌</a><a href="#accessories">配件商城</a><a href="#sustainability">永續生活</a><a href="#faq">常見問題</a></div></div><div class="copyright"><span>© 2026 Meow Space</span><span>南華大學寵物行銷課程｜品牌官網概念展示</span></div></div></footer>
 <dialog id="cartDialog"><div class="dialog-head"><h2>我的購物車</h2><button class="close" aria-label="關閉購物車" data-close>×</button></div><p class="notice">這是購物流程展示，不會收款、建立真實訂單或寄送商品。</p><div id="cartContent"></div><div class="dialog-actions"><button class="btn full" id="previewOrder">查看選購摘要</button></div></dialog>
 <dialog id="inquiryDialog"><form id="inquiryForm"><div class="dialog-head"><h2>選購諮詢</h2><button class="close" type="button" aria-label="關閉諮詢" data-close>×</button></div><div id="inquiryFields"><p class="notice">選擇需求後即可產生諮詢摘要。目前尚未連接客服系統。</p><label class="form-label" for="needs">想了解的方案</label><select class="form-field" id="needs"><option>基本套組</option><option>豪華套組</option><option>單件零件與配件</option><option>客製化配置</option><option>未確定配置</option></select><label class="form-label" for="cats">家中貓咪數量</label><select class="form-field" id="cats"><option>1 隻</option><option>2 隻</option><option>3 隻以上</option></select><label class="form-label" for="space">空間需求（選填）</label><input class="form-field" id="space" placeholder="例如：套房、牆角、希望方便搬家" maxlength="120"><div class="dialog-actions"><button class="btn full" type="submit">產生諮詢摘要</button></div></div><section id="inquiryResult" class="inquiry-confirmation" hidden tabindex="-1" aria-labelledby="summaryHeading"><h3 id="summaryHeading">✓ 諮詢摘要已產生</h3><p style="font-size:13px;color:var(--muted);margin:0">以下是你選擇的需求，可直接複製摘要保存。</p><dl class="inquiry-summary"><div><dt>選購方案</dt><dd id="summaryNeeds"></dd></div><div><dt>貓咪數量</dt><dd id="summaryCats"></dd></div><div><dt>空間需求</dt><dd id="summarySpace"></dd></div></dl><p class="notice">本摘要尚未傳送至客服，目前僅供選購展示及自行保存。</p><div class="dialog-actions"><button class="btn secondary" type="button" id="editInquiry">返回修改</button><button class="btn" type="button" id="copyInquiry">複製摘要</button></div><p id="copyStatus" role="status" aria-live="polite"></p></section></form></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-  const $=s=>document.querySelector(s);
-  let qty=0;try{qty=Math.max(0,Math.min(99,parseInt(localStorage.getItem('meow_cart')||0,10)||0))}catch(e){}
-  const money=n=>'NT$ '+n.toLocaleString('zh-TW');
-  const cart=$('#cartDialog'),inquiry=$('#inquiryDialog');let previewing=false;
-  function update(){previewing=false;try{localStorage.setItem('meow_cart',String(qty))}catch(e){}$('#cartCount').textContent=qty;$('#cartContent').innerHTML=qty?'<div class="cart-line"><div><strong>基本套組</strong><br><small>'+money(1199)+'</small></div><div class="qty"><button type="button" data-qty="-1" aria-label="減少數量">−</button><strong>'+qty+'</strong><button type="button" data-qty="1" aria-label="增加數量">＋</button></div></div><div class="total"><span>小計</span><span>'+money(qty*1199)+'</span></div>':'<p style="padding:15px 0;color:#71645c">購物車目前是空的。</p>';$('#previewOrder').disabled=!qty;$('#previewOrder').style.opacity=qty?1:.45;$('#previewOrder').textContent='查看選購摘要'}
-  let t;function toast(msg){clearTimeout(t);$('#toast').textContent=msg;$('#toast').classList.add('show');t=setTimeout(()=>$('#toast').classList.remove('show'),2800)}
-  function showInquiryFields(){ $('#inquiryFields').hidden=false; $('#inquiryResult').hidden=true; $('#copyStatus').textContent=''; inquiry.scrollTop=0; }
-  document.addEventListener('click',e=>{const add=e.target.closest('[data-add]'),ask=e.target.closest('[data-inquiry]'),close=e.target.closest('[data-close]'),change=e.target.closest('[data-qty]');if(add){qty=Math.min(99,qty+1);update();toast('已將基本套組加入購物車')}if(ask){$('#needs').value=ask.dataset.inquiry;showInquiryFields();inquiry.showModal()}if(close)close.closest('dialog').close();if(change){qty=Math.min(99,Math.max(0,qty+Number(change.dataset.qty)));update()}});
-  $('#cartButton').onclick=()=>{update();cart.showModal()};
-  $('#previewOrder').onclick=()=>{if(previewing){cart.close();toast('已完成選購流程展示');update();return}if(qty){previewing=true;$('#cartContent').innerHTML='<div class="notice" role="status"><strong>選購摘要</strong><br>基本套組 × '+qty+' 組<br>商品小計：'+money(qty*1199)+'<br>配送費及正式訂購方式尚未設定。</div>';$('#previewOrder').textContent='完成（展示）'}};
-  let summaryText='';
-  $('#inquiryForm').onsubmit=e=>{e.preventDefault();let needs=$('#needs').value,cats=$('#cats').value,space=$('#space').value.trim()||'未填寫';$('#summaryNeeds').textContent=needs;$('#summaryCats').textContent=cats;$('#summarySpace').textContent=space;summaryText=['Meow Space 選購諮詢摘要','選購方案：'+needs,'貓咪數量：'+cats,'空間需求：'+space].join('\n');$('#inquiryFields').hidden=true;$('#inquiryResult').hidden=false;$('#copyStatus').textContent='';inquiry.scrollTop=0;$('#inquiryResult').focus({preventScroll:true});};
-  $('#editInquiry').onclick=()=>{showInquiryFields();$('#needs').focus({preventScroll:true})};
-  $('#copyInquiry').onclick=async()=>{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(summaryText);$('#copyStatus').textContent='已複製諮詢摘要。'}catch(e){$('#copyStatus').textContent='瀏覽器無法自動複製，請選取上方文字後手動複製。'}};
-  $('#menuToggle').onclick=()=>{const open=$('#links').classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))};document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{$('#links').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false')}));
-  update();
-</script>
+<script src="v15.js"></script>
 </body>
 </html>
