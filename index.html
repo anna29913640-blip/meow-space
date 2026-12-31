@@ -30,6 +30,17 @@
   @media(max-width:900px){.wrap{padding:0 26px}.links{gap:20px}.hero-grid{gap:24px;min-height:530px}.visual{height:410px}.visual .tower{--scale:.87}.product-grid{gap:15px}.product-info{padding:17px}.story-grid,.faq-grid{gap:30px}.cta{margin-bottom:45px}}
   @media(max-width:700px){html{scroll-padding-top:78px}.wrap{padding:0 20px}.nav{height:66px;gap:12px}.wordmark{font-size:22px}.links{display:none;position:absolute;left:0;right:0;top:66px;background:var(--paper);padding:16px 23px;box-shadow:0 8px 12px #332a2412;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:13px}.links.open{display:flex}.menu-toggle{display:block;margin-left:auto}.bag{padding:7px 11px}.hero-grid{grid-template-columns:1fr;min-height:0;gap:30px;padding-top:40px;padding-bottom:32px}.hero h1{font-size:45px;margin:10px 0 14px}.hero p{font-size:15px;margin-bottom:23px}.visual{height:365px;border-radius:115px 115px 18px 18px}.visual .tower{--scale:.76}.trust-grid{grid-template-columns:1fr 1fr;padding-top:9px;padding-bottom:9px}.trust-grid>div:nth-child(2){border:none}.trust-grid>div{font-size:12px;gap:8px;padding:8px 3px}.shapeicon{width:27px;height:27px;font-size:16px}section.block{padding:52px 0}.heading{display:block;margin-bottom:21px}.heading p{margin-top:12px}.product-grid{grid-template-columns:1fr;gap:18px}.product-art{height:255px}.product-info{padding:20px}.story-grid,.faq-grid{grid-template-columns:1fr;gap:26px}.story-grid h2,.faq-grid h2{font-size:32px}.faq-grid p{margin-top:0}.cta{display:block;padding:25px;margin-bottom:40px}.cta h2{font-size:25px}.cta .btn{margin-top:17px}.footer-grid{display:block}.footer-grid p{margin:14px 0}.footer-grid a{margin:0 18px 0 0}.copyright{display:block}.toast{right:15px;max-width:calc(100% - 30px)}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  /* v1.2: full, uncropped generated lifestyle concept photograph and a stable footer logo. */
+  .visual.photo{width:100%;height:auto;aspect-ratio:1/1;border-radius:28px;background:#f2e5d7;overflow:hidden}
+  .visual.photo:after{display:none}
+  .hero-photo{width:100%;height:100%;display:block;object-fit:contain}
+  .visual.photo .visual-caption{left:14px;bottom:14px;z-index:2}
+  .footer-grid>a.brand{display:flex;align-items:center;gap:11px;margin:0;color:#fbf3e8;flex-shrink:0}
+  .footer-grid>a.brand .mark{display:block;flex:0 0 39px;width:39px;height:36px}
+  .footer-grid>a.brand .wordmark{white-space:nowrap}
+  .footer-grid>div a{display:inline-block;margin-left:20px}
+  @media(max-width:900px){.visual.photo{border-radius:22px}.footer-grid>a.brand .wordmark{font-size:23px}.footer-grid>div a{margin-left:12px}}
+  @media(max-width:700px){.visual.photo{border-radius:18px}.footer-grid>a.brand{width:max-content;margin:0 0 14px}.footer-grid>div a{margin:0 18px 0 0}}
 </style>
 </head>
 <body>
@@ -43,7 +54,7 @@
 <main id="home">
  <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy"><div class="eyebrow">Made for every little home</div><h1>小空間，<br>也有大大的<br><span>喵天地。</span></h1><p>為租屋族與小宅生活打造的模組化貓跳台。自由組裝、免鑽牆，讓貓咪的家跟著你的生活一起改變。</p><div class="actions"><a class="btn" href="#products">探索貓跳台 <span aria-hidden="true">→</span></a><a class="btn secondary" href="#about">認識 Meow Space</a></div><p class="micro">從基本套組開始，日後依需求持續擴充。</p></div>
-  <div class="visual" role="img" aria-label="奶油色居家環境中的模組化貓跳台配置示意，有木質平台、抓柱、休憩艙及一隻休息的貓"><div class="window"></div><div class="sun"></div><div class="tower"><div class="shadow"></div><div class="post p1"></div><div class="post p2"></div><div class="post p3"></div><div class="post p4"></div><div class="cube"></div><div class="shelf base"></div><div class="shelf lower"></div><div class="shelf middle"></div><div class="shelf upper"></div><div class="cushion cu1"></div><div class="cushion cu2"></div><div class="tail"></div><div class="cat"></div><div class="cat-head"><i></i><b></b></div></div><span class="floating">自由組合・隨心變化</span><span class="visual-caption">模組化配置概念示意</span></div>
+  <div class="visual photo"><img class="hero-photo" src="hero.png" width="1254" height="1254" alt="橘白貓在自然居家空間中，從低層平台攀爬至較高平台的模組化貓跳台概念示意"><span class="visual-caption">模組化配置概念示意</span></div>
  </div></section>
  <div class="trust"><div class="wrap trust-grid"><div><span class="shapeicon">✓</span>租屋友善免鑽牆</div><div><span class="shapeicon">▦</span>自由模組組裝</div><div><span class="shapeicon">↻</span>零件單獨更換</div><div><span class="shapeicon">＋</span>依需求持續擴充</div></div></div>
  <section class="block" id="products"><div class="wrap">
